@@ -1,0 +1,1683 @@
+[
+  {
+    "name": "canvas_status",
+    "title": "Canvas Status",
+    "description": "Verify Canvas authentication and return the owner's basic Canvas profile.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_courses",
+    "title": "List Courses",
+    "description": "List active student courses, terms, and enrollment grades; optionally include concluded courses.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include_concluded": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_modules",
+    "title": "Get Modules",
+    "description": "Read modules and all available items, preserving page_url and content_id for subsequent reads.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "include_items": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_course_assignments",
+    "title": "Get Course Assignments",
+    "description": "Read course assignments with due dates, instructions, and personal submission state.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "order_by": {
+          "default": "due_at",
+          "enum": [
+            "position",
+            "name",
+            "due_at"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_assignment_details",
+    "title": "Get Assignment Details",
+    "description": "Read one assignment's instructions, dates, points, attachments, and personal submission state.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "assignment_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "course_id",
+        "assignment_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_announcements",
+    "title": "Get Announcements",
+    "description": "Read announcements for selected or all active courses. Dates are ISO 8601.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_schedule",
+    "title": "Get Schedule",
+    "description": "Read Canvas calendar events or assignment due dates over an ISO 8601 date range.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "default": "assignment",
+          "enum": [
+            "event",
+            "assignment",
+            "sub_assignment"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_course_files",
+    "title": "List Course Files",
+    "description": "List accessible course files, optionally filtered by filename or MIME type.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "search_term": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "content_types": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_file_metadata",
+    "title": "Get File Metadata",
+    "description": "Read Canvas file metadata. Use read_canvas_file for text and render_canvas_file_page for visuals.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "read_canvas_file",
+    "title": "Read Canvas File",
+    "description": "Read PDF/Office/text/image content with native text, tables, and OCR. Continue with next_cursor to avoid omissions.\n\nstart_page: One-based PDF page, slide, sheet, image frame, or document unit.\npage_count: Read at most this many units, 1\u201320.\nforce_ocr: OCR every requested PDF page instead of only pages lacking text.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file_id": {
+          "type": "integer"
+        },
+        "max_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_chars": {
+          "default": 20000,
+          "type": "integer"
+        },
+        "start_page": {
+          "default": 1,
+          "type": "integer"
+        },
+        "page_count": {
+          "default": 5,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "force_ocr": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "academic_snapshot",
+    "title": "Academic Snapshot",
+    "description": "Compatibility snapshot of active courses, recent announcements, and upcoming work.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "announcement_days": {
+          "default": 7,
+          "type": "integer"
+        },
+        "schedule_days": {
+          "default": 14,
+          "type": "integer"
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "academic_brief",
+    "title": "Academic Brief",
+    "description": "Compact brief of courses, announcements, due-soon work, missing work, and recent course files.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "announcement_days": {
+          "default": 7,
+          "type": "integer"
+        },
+        "due_days": {
+          "default": 14,
+          "type": "integer"
+        },
+        "recent_file_days": {
+          "default": 7,
+          "type": "integer"
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_course_details",
+    "title": "Get Course Details",
+    "description": "Read course details, syllabus, and navigation links.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_pages",
+    "title": "List Pages",
+    "description": "List Canvas course/group Pages; use each page's url slug with get_page.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_page",
+    "title": "Get Page",
+    "description": "Read a Canvas Page by its page_url slug, with structured text, links, images, and attachment IDs.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "page_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id",
+        "page_url"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "read_module_item",
+    "title": "Read Module Item",
+    "description": "Resolve a module item and read its underlying Page, assignment, discussion, quiz, or file metadata.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "module_item_id": {
+          "type": "integer"
+        },
+        "module_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "course_id",
+        "module_item_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_discussions",
+    "title": "List Discussions",
+    "description": "List discussion topics or announcements in a course or group.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "only_announcements": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_discussion",
+    "title": "Get Discussion",
+    "description": "Read a discussion/announcement prompt, attachments, access restrictions, and group-topic children.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "topic_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id",
+        "topic_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_discussion_entries",
+    "title": "List Discussion Entries",
+    "description": "Read all accessible discussion replies with parent IDs, visible authors, attachments, and continuation.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "topic_id": {
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id",
+        "topic_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_files",
+    "title": "List Files",
+    "description": "Browse course/group/personal files or a folder; personal context_id must be your Canvas user ID.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group",
+            "user"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "folder_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "search_term": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_folders",
+    "title": "List Folders",
+    "description": "Browse folders in a course, group, or your personal Canvas files.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group",
+            "user"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "folder_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_my_submission",
+    "title": "Get My Submission",
+    "description": "Read your submission history, uploaded files, instructor comments, and released rubric assessments.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "assignment_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "course_id",
+        "assignment_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_my_grades",
+    "title": "Get My Grades",
+    "description": "Read your released assignment grades and submission state with pagination.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_quizzes",
+    "title": "List Quizzes",
+    "description": "List Classic or New Quizzes visible to your student account.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "engine": {
+          "default": "classic",
+          "enum": [
+            "classic",
+            "new"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "course_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_quiz",
+    "title": "Get Quiz",
+    "description": "Read quiz instructions and your available results; optionally request permitted questions. Never starts an attempt.\n\nquiz_id: Classic quiz ID, or the assignment ID for New Quizzes.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "type": "integer"
+        },
+        "quiz_id": {
+          "type": "integer"
+        },
+        "engine": {
+          "default": "classic",
+          "enum": [
+            "classic",
+            "new"
+          ],
+          "type": "string"
+        },
+        "include_questions": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "course_id",
+        "quiz_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_my_groups",
+    "title": "List My Groups",
+    "description": "List groups you belong to, for reading group Pages, discussions, and files.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_planner",
+    "title": "Get Planner",
+    "description": "Read your Canvas planner items over an optional ISO 8601 date range.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_todo",
+    "title": "Get Todo",
+    "description": "Read your Canvas to-do items.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_conversations",
+    "title": "List Conversations",
+    "description": "List your Inbox conversations without changing their read state.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "unread",
+                "starred",
+                "archived",
+                "sent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_conversation",
+    "title": "Get Conversation",
+    "description": "Read an Inbox conversation, forwarded messages, and attachments without marking it read.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "conversation_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "list_media",
+    "title": "List Media",
+    "description": "List Canvas-native media metadata and caption references in a course or group.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "get_media",
+    "title": "Get Media",
+    "description": "Read existing Canvas caption/transcript text. Set attachment for a media attachment ID.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "media_id": {
+          "type": "string"
+        },
+        "attachment": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "media_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "read_canvas_url",
+    "title": "Read Canvas Url",
+    "description": "Resolve supported Canvas course/Page/module/assignment/discussion/quiz/file/Inbox links to a reader.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "search_canvas_content",
+    "title": "Search Canvas Content",
+    "description": "Search scoped Canvas titles and optionally native bodies. Reports actual coverage; follow continuation.\n\nAttachment text and discussion replies are read separately with their dedicated tools.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_type": {
+          "enum": [
+            "course",
+            "group"
+          ],
+          "type": "string"
+        },
+        "context_id": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "content_types": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "pages",
+                  "discussions",
+                  "announcements",
+                  "assignments",
+                  "files"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "include_body": {
+          "default": false,
+          "type": "boolean"
+        },
+        "limit": {
+          "default": 20,
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "context_type",
+        "context_id",
+        "query"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  },
+  {
+    "name": "render_canvas_file_page",
+    "title": "Render Canvas File Page",
+    "description": "Return a PDF page, Office page/slide, or image frame as a native image for visual interpretation.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file_id": {
+          "type": "integer"
+        },
+        "page": {
+          "default": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_id"
+      ]
+    },
+    "execution": null,
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    }
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "academic_brief": {
+    "announcement_days": {
+      "required": false,
+      "type": "number"
+    },
+    "due_days": {
+      "required": false,
+      "type": "number"
+    },
+    "recent_file_days": {
+      "required": false,
+      "type": "number"
+    }
+  },
+  "academic_snapshot": {
+    "announcement_days": {
+      "required": false,
+      "type": "number"
+    },
+    "schedule_days": {
+      "required": false,
+      "type": "number"
+    }
+  },
+  "canvas_status": {},
+  "get_announcements": {
+    "course_ids": {
+      "required": false,
+      "type": "Array<number>"
+    },
+    "end_date": {
+      "required": false,
+      "type": "string"
+    },
+    "start_date": {
+      "required": false,
+      "type": "string"
+    }
+  },
+  "get_assignment_details": {
+    "assignment_id": {
+      "required": true,
+      "type": "number"
+    },
+    "course_id": {
+      "required": true,
+      "type": "number"
+    }
+  },
+  "get_course_assignments": {
+    "course_id": {
+      "required": true,
+      "type": "number"
+    },
+    "order_by": {
+      "required": false,
+      "type": "\"position\" | \"name\" | \"due_at\""
+    }
+  },
+  "get_file_metadata": {
+    "file_id": {
+      "required": true,
+      "type": "number"
+    }
+  },
+  "get_modules": {
+    "course_id": {
+      "required": true,
+      "type": "number"
+    },
+    "include_items": {
+      "required": false,
+      "type": "boolean"
+    }
+  },
+  "get_schedule": {
+    "course_ids": {
+      "required": false,
+      "type": "Array<number>"
+    },
+    "end_date": {
+      "required": false,
+      "type": "string"
+    },
+    "start_date": {
+      "required": false,
+      "type": "string"
+    },
+    "type": {
+      "required": false,
+      "type": "\"event\" | \"assignment\" | \"sub_assignment\""
+    }
+  },
+  "list_course_files": {
+    "content_types": {
+      "required": false,
+      "type": "Array<string>"
+    },
+    "course_id": {
+      "required": true,
+      "type": "number"
+    },
+    "search_term": {
+      "required": false,
+      "type": "string"
+    }
+  },
+  "list_courses": {},
+  "read_canvas_file": {
+    "file_id": {
+      "required": true,
+      "type": "number"
+    },
+    "max_bytes": {
+      "required": false,
+      "type": "number"
+    },
+    "max_chars": {
+      "required": false,
+      "type": "number"
+    }
+  }
+}

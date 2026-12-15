@@ -1,0 +1,26 @@
+services:
+  reader:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - oauth:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  test:
+    build:
+      context: .
+      target: test
+    profiles: [test]
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  oauth:

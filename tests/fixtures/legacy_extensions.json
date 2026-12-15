@@ -1,0 +1,179 @@
+{
+  "list_courses": {
+    "array": {
+      "id": "number",
+      "name": "string",
+      "course_code": "string",
+      "workflow_state": "string",
+      "start_at": "string",
+      "end_at": "null",
+      "term": {
+        "id": "number",
+        "name": "string",
+        "start_at": "string",
+        "end_at": "string"
+      },
+      "enrollment_type": "string",
+      "current_score": "number",
+      "current_grade": "string",
+      "url": "string"
+    }
+  },
+  "get_schedule": {
+    "array": {
+      "id": "string",
+      "title": "string",
+      "type": "string",
+      "start_at": "string",
+      "end_at": "string",
+      "context_code": "string",
+      "course_id": "number",
+      "description": "null",
+      "url": "string",
+      "assignment": {
+        "id": "number",
+        "name": "string",
+        "due_at": "string",
+        "points_possible": "number",
+        "submission_types": {
+          "array": "string"
+        },
+        "url": "string"
+      }
+    }
+  },
+  "get_announcements": {
+    "array": {
+      "id": "number",
+      "course_id": "number",
+      "title": "string",
+      "posted_at": "string",
+      "delayed_post_at": "null",
+      "last_reply_at": "null",
+      "author": {
+        "id": "number",
+        "display_name": "string"
+      },
+      "message": "string",
+      "read_state": "string",
+      "url": "string"
+    }
+  },
+  "academic_snapshot": {
+    "generated_at": "string",
+    "courses": {
+      "array": {
+        "id": "number",
+        "name": "string",
+        "course_code": "string",
+        "workflow_state": "string",
+        "start_at": "string",
+        "end_at": "null",
+        "term": {
+          "id": "number",
+          "name": "string",
+          "start_at": "string",
+          "end_at": "string"
+        },
+        "enrollment_type": "string",
+        "current_score": "number",
+        "current_grade": "string",
+        "url": "string"
+      }
+    },
+    "recent_announcements": {
+      "array": {
+        "id": "number",
+        "course_id": "number",
+        "title": "string",
+        "posted_at": "string",
+        "delayed_post_at": "null",
+        "last_reply_at": "null",
+        "author": {
+          "id": "number",
+          "display_name": "string"
+        },
+        "message": "string",
+        "read_state": "string",
+        "url": "string"
+      }
+    },
+    "upcoming_assignments": {
+      "array": {
+        "id": "string",
+        "title": "string",
+        "type": "string",
+        "start_at": "string",
+        "end_at": "string",
+        "context_code": "string",
+        "course_id": "number",
+        "description": "string",
+        "url": "string",
+        "assignment": {
+          "id": "number",
+          "name": "string",
+          "due_at": "string",
+          "points_possible": "number",
+          "submission_types": {
+            "array": "string"
+          },
+          "url": "string"
+        }
+      }
+    }
+  },
+  "get_file_metadata": {
+    "id": "number",
+    "folder_id": "number",
+    "display_name": "string",
+    "filename": "string",
+    "content_type": "string",
+    "size": "number",
+    "created_at": "string",
+    "updated_at": "string",
+    "modified_at": "string",
+    "locked": "boolean",
+    "hidden": "boolean",
+    "mime_class": "string",
+    "url": "string"
+  },
+  "list_course_files": {
+    "array": {
+      "id": "number",
+      "folder_id": "number",
+      "display_name": "string",
+      "filename": "string",
+      "content_type": "string",
+      "size": "number",
+      "created_at": "string",
+      "updated_at": "string",
+      "modified_at": "string",
+      "locked": "boolean",
+      "hidden": "boolean",
+      "mime_class": "string",
+      "url": "string"
+    }
+  },
+  "read_canvas_file": {
+    "file": {
+      "id": "number",
+      "folder_id": "number",
+      "display_name": "string",
+      "filename": "string",
+      "content_type": "string",
+      "size": "number",
+      "created_at": "string",
+      "updated_at": "string",
+      "modified_at": "string",
+      "locked": "boolean",
+      "hidden": "boolean",
+      "mime_class": "string",
+      "url": "string"
+    },
+    "readable": "boolean",
+    "truncated": "boolean",
+    "text": "string",
+    "extracted_chars": "number",
+    "total_chars": "number"
+  }
+}
